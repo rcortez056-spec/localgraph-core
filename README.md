@@ -1,10 +1,10 @@
 # LocalGraph Core
 
-Persistent agent memory as a knowledge graph — powered by Relate by Neo4j.
+A demonstration of agent memory as a knowledge graph, built on Relate by Neo4j for the Relate by Neo4j Hackathon.
 
 ## Use case
 
-AI agents forget everything between sessions. LocalGraph Core gives an agent a persistent, queryable memory store: who it knows, what tools it uses, what projects it's building, and how those things connect. Relationships are first-class — not a flat list of facts, but a graph of entities and edges an agent can traverse.
+AI agents forget everything between sessions. LocalGraph Core demonstrates a queryable memory store for an agent: who it knows, what tools it uses, what projects it's building, and how those things connect. Relationships are first-class — not a flat list of facts, but a graph of entities and edges an agent can traverse.
 
 ## How it uses Relate
 

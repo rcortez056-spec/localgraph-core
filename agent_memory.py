@@ -85,8 +85,12 @@ def main():
 
     db_path = Path(DB)
     if db_path.exists():
-        size = db_path.stat().st_size
-        print(f"\n[ok] Persistent store: {DB} ({size:,} bytes)")
+        # Relate stores the database as a directory: add up every file inside it.
+        if db_path.is_dir():
+            size = sum(f.stat().st_size for f in db_path.rglob("*") if f.is_file())
+        else:
+            size = db_path.stat().st_size
+        print(f"\n[ok] Persistent store: {DB} ({size:,} bytes on disk)")
     else:
         # Relate might store as a directory
         db_dir = Path(str(DB).replace('.db',''))

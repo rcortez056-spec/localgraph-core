@@ -15,8 +15,10 @@ def cypher(query, write=False):
         print(f"  [!] Error: {result.stderr.strip()}")
         return []
     if result.stdout.strip():
-        try:    return json.loads(result.stdout)
+        try:    parsed = json.loads(result.stdout)
         except: return result.stdout.strip()
+        if isinstance(parsed, dict) and "data" in parsed: return parsed["data"]
+        return parsed
     return []
 
 SEED_QUERIES = [

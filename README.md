@@ -8,8 +8,8 @@ AI agents forget everything between sessions. LocalGraph Core gives an agent a p
 
 ## How it uses Relate
 
-- **Mode:** Single file (directory store — `agent_memory.db/`)
-- **Why this mode:** No server to spin up. The script runs `relate.exe` as a subprocess, queries the graph, and exits. The store is written to disk as a directory of files.
+- **Mode:** Directory (`agent_memory.db/`)
+- **Why this mode:** No server to spin up. The script runs `relate.exe` as a subprocess, queries the graph, and exits. The graph is kept on disk as a directory of parquet files, so it stays after the script exits and judges can inspect it directly.
 - **What the graph models:** People, Technologies, Projects, and Concepts — connected by relationships like `USES`, `BUILDING`, `POWERED_BY`, `DEMONSTRATES`, and `IMPLEMENTED_WITH`.
 
 ## Setup and run

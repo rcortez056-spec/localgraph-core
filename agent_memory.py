@@ -1,5 +1,5 @@
 """
-LocalGraph Core — Agent Memory with Relate by Neo4j
+LocalGraph Core - Agent Memory with Relate by Neo4j
 Uses relate.exe CLI (embedded, no server needed)
 """
 import subprocess, json, sys
@@ -48,7 +48,7 @@ SEED_QUERIES = [
 
 def main():
     print("="*55)
-    print("  LocalGraph Core — Agent Memory Demo")
+    print("  LocalGraph Core - Agent Memory Demo")
     print("="*55)
     print(f"  DB  : {DB}")
     print(f"  EXE : {RELATE}\n")
@@ -66,17 +66,17 @@ def main():
     if isinstance(rows, list):
         for r in rows: print(f"    {r.get('label','?'):20s} {r.get('n','?')}")
 
-    print("\n[*] Query — What does Ramon use?")
+    print("\n[*] Query - What does Ramon use?")
     rows = cypher("MATCH (p:Person {name:'Ramon Cortez'})-[:USES]->(t:Technology) RETURN t.name AS tech, t.category AS cat")
     if isinstance(rows, list):
         for r in rows: print(f"    {r.get('tech','?')} ({r.get('cat','?')})")
 
-    print("\n[*] Query — What does LocalGraph Core demonstrate?")
+    print("\n[*] Query - What does LocalGraph Core demonstrate?")
     rows = cypher("MATCH (j:Project {name:'LocalGraph Core'})-[:DEMONSTRATES]->(c:Concept) RETURN c.name AS concept, c.summary AS summary")
     if isinstance(rows, list):
         for r in rows: print(f"    {r.get('concept','?')}: {r.get('summary','?')}")
 
-    print("\n[*] Query — Full path Ramon -> Project -> Concept -> Tech:")
+    print("\n[*] Query - Full path Ramon -> Project -> Concept -> Tech:")
     rows = cypher("MATCH (p:Person)-[:BUILDING]->(j:Project)-[:DEMONSTRATES]->(c:Concept)-[:IMPLEMENTED_WITH]->(t:Technology) RETURN p.name AS person, j.name AS project, c.name AS concept, t.name AS tech")
     if isinstance(rows, list):
         for r in rows: print(f"    {r.get('person')} -> {r.get('project')} -> {r.get('concept')} -> {r.get('tech')}")
@@ -84,13 +84,13 @@ def main():
     db_path = Path(DB)
     if db_path.exists():
         size = db_path.stat().st_size
-        print(f"\n? Persistent store: {DB} ({size:,} bytes)")
+        print(f"\n[ok] Persistent store: {DB} ({size:,} bytes)")
     else:
         # Relate might store as a directory
         db_dir = Path(str(DB).replace('.db',''))
-        print(f"\n? Persistent store created.")
-    print("? Relate ran embedded — no server needed.")
-    print("? Judges can clone and run: python agent_memory.py")
+        print(f"\n[ok] Persistent store created.")
+    print("[ok] Relate ran embedded - no server needed.")
+    print("[ok] Judges can clone and run: python agent_memory.py")
 
 if __name__ == "__main__":
     main()
